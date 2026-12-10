@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --color-ink: #10231f;
+  --color-forest-50: #eef6f3;
+  --color-forest-100: #d6eae3;
+  --color-forest-200: #a9d2c4;
+  --color-forest-500: #2f7a66;
+  --color-forest-700: #1b5446;
+  --color-forest-900: #123b33;
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5efe3;
+  --color-sand-200: #ebe1cc;
+  --color-gold-400: #f2c46d;
+  --color-gold-500: #e2a93f;
+  --color-clay-500: #c4553b;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-sand-50 text-ink font-sans antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-forest-900 text-white hover:bg-forest-700; }
+@utility btn-gold { @apply btn bg-gold-400 text-ink hover:bg-gold-500; }
+@utility btn-ghost { @apply btn border border-sand-200 bg-white text-ink hover:border-forest-200 hover:bg-forest-50; }
+@utility btn-danger { @apply btn bg-clay-500 text-white hover:opacity-90; }
+
+@utility input { @apply w-full rounded-xl border border-sand-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-forest-500 focus:ring-2 focus:ring-forest-100; }
+@utility label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60; }
+@utility card { @apply rounded-2xl border border-sand-200 bg-white; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
